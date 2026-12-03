@@ -21,8 +21,10 @@ const lines = (f) =>
   readFileSync(join(dir, f), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 
 console.log("1. preimage -> payment hash");
+let preimages = 0;
 for (const f of readdirSync(dir).filter((f) => f.endsWith("e2e.jsonl"))) {
   for (const l of lines(f).filter((l) => l.preimage)) {
+    preimages++;
     const h = "0x" + createHash("sha256").update(Buffer.from(l.preimage.slice(2), "hex")).digest("hex");
     if (l.hash_algorithm !== "sha256") fail(`${f}: unexpected hash_algorithm ${l.hash_algorithm}`);
     else if (h !== l.payment_hash) fail(`${f}: ${l.payment_hash} does not match its preimage`);
@@ -30,6 +32,8 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith("e2e.jsonl"))) {
       console.log(`  ok   ${f}: ${l.payment_hash} (paid ${l.t_paid_seen_ms - l.t_invoice_created_ms} ms after invoice)`);
   }
 }
+
+console.log(`  ${preimages} preimages checked`);
 
 console.log(`2. funding txs on CKB testnet (${rpc})`);
 for (const { channel, tx_hash } of JSON.parse(readFileSync(join(dir, "funding-txs.json"), "utf8"))) {
