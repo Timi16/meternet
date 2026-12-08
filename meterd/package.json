@@ -11,12 +11,16 @@
     "typecheck": "tsc --noEmit",
     "e2e": "tsx scripts/testnet-e2e.ts",
     "trial": "tsx scripts/payment-trial.ts",
-    "start:hotspot": "tsx src/main-hotspot.ts"
+    "start:hotspot": "tsx src/main-hotspot.ts",
+    "meternet": "node bin/meternet.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "tsx": "^4.23.15",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
+  },
+  "bin": {
+    "meternet": "./bin/meternet.mjs"
   }
 }
