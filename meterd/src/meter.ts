@@ -45,10 +45,14 @@ export interface MeterSession {
   readonly nowMs: number;
   readonly graceStartedAtMs: number | null;
   readonly cutReason: CutReason | null;
+  // How long a late payment has to land once the allowance is used up. Each
+  // deployment sets it so grace + closing its gate fits in CUTOFF_DEADLINE_MS.
+  readonly graceMs: number;
 }
 
-export function initialSession(nowMs = 0): MeterSession {
+export function initialSession(nowMs = 0, graceMs = GRACE_MS): MeterSession {
   return {
+    graceMs,
     state: "idle",
     allowanceBytes: 0,
     usedBytes: 0,
@@ -67,7 +71,7 @@ export function needsInvoice(s: MeterSession, prefetchRemainingBytes = PREFETCH_
 // When grace runs out, so the caller can schedule the cut exactly; null
 // unless the session is in grace.
 export function cutDueAtMs(s: MeterSession): number | null {
-  return s.state === "grace" && s.graceStartedAtMs !== null ? s.graceStartedAtMs + GRACE_MS : null;
+  return s.state === "grace" && s.graceStartedAtMs !== null ? s.graceStartedAtMs + s.graceMs : null;
 }
 
 export function step(s: MeterSession, e: MeterEvent): MeterSession {
@@ -120,7 +124,7 @@ export function step(s: MeterSession, e: MeterEvent): MeterSession {
       if (
         s.state === "grace" &&
         s.graceStartedAtMs !== null &&
-        e.nowMs - s.graceStartedAtMs >= GRACE_MS
+        e.nowMs - s.graceStartedAtMs >= s.graceMs
       ) {
         return { ...next, state: "cut", cutReason: "grace_expired" };
       }

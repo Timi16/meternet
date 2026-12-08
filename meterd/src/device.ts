@@ -28,6 +28,9 @@ export interface MeterDeps {
   // Issue the next invoice once this much allowance is left. Defaults to
   // PREFETCH_REMAINING_BYTES (1 MB); the web gateway uses a whole chunk.
   prefetchRemainingBytes?: number;
+  // The grace window. Defaults to GRACE_MS (12 s), for a gate that closes at
+  // once; the hotspot box's openNDS needs up to ~2-3 s, so it uses less.
+  graceMs?: number;
 }
 
 function defaultSchedule(delayMs: number, fn: () => void): () => void {
@@ -74,7 +77,7 @@ export class DeviceMeter {
     readonly gateKey: string = deviceKey,
   ) {
     this.deviceId = hashDeviceId(deps.deviceSalt, deviceKey);
-    this.session = initialSession(deps.now());
+    this.session = initialSession(deps.now(), deps.graceMs);
   }
 
   get state() {

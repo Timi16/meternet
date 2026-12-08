@@ -90,8 +90,19 @@ export interface NdsctlOptions {
   busyTries?: number;
 }
 
+interface Job {
+  args: string[];
+  urgent: boolean;
+  resolve: (r: RunResult) => void;
+  reject: (e: unknown) => void;
+}
+
 export class NdsctlCli implements Ndsctl {
-  private queue: Promise<unknown> = Promise.resolve();
+  // One command at a time. Gate changes (auth, deauth) go ahead of waiting
+  // usage reads: with several phones, json calls run back to back, and a cut
+  // must not wait behind them (it has to land within 15 s).
+  private readonly jobs: Job[] = [];
+  private running = false;
   private readonly busyRetryMs: number;
   private readonly busyTries: number;
 
@@ -121,21 +132,40 @@ export class NdsctlCli implements Ndsctl {
     if (!MAC.test(client) && !(cmd === "auth" && IPV4.test(client))) {
       throw new Error(`ndsctl ${cmd}: not a ${cmd === "auth" ? "MAC or IPv4 address" : "MAC address"}: ${JSON.stringify(client)}`);
     }
-    const r = await this.exec([cmd, client]);
+    const r = await this.exec([cmd, client], true);
     if (r.code !== 0) throw new NdsctlError(cmd, r);
   }
 
-  private exec(args: string[]): Promise<RunResult> {
-    const job = this.queue.then(async () => {
-      let r = await this.run(args);
-      for (let i = 1; r.code === NDSCTL_BUSY && i < this.busyTries; i++) {
-        await new Promise((res) => setTimeout(res, this.busyRetryMs));
-        r = await this.run(args);
-      }
-      return r;
+  private exec(args: string[], urgent = false): Promise<RunResult> {
+    return new Promise((resolve, reject) => {
+      const job = { args, urgent, resolve, reject };
+      // Urgent jobs keep their own order, ahead of every waiting read.
+      const at = urgent ? this.jobs.findIndex((j) => !j.urgent) : -1;
+      if (at < 0) this.jobs.push(job);
+      else this.jobs.splice(at, 0, job);
+      void this.pump();
     });
-    this.queue = job.catch(() => undefined);
-    return job;
+  }
+
+  private async pump(): Promise<void> {
+    if (this.running) return;
+    this.running = true;
+    try {
+      for (let job = this.jobs.shift(); job; job = this.jobs.shift()) {
+        try {
+          let r = await this.run(job.args);
+          for (let i = 1; r.code === NDSCTL_BUSY && i < this.busyTries; i++) {
+            await new Promise((res) => setTimeout(res, this.busyRetryMs));
+            r = await this.run(job.args);
+          }
+          job.resolve(r);
+        } catch (e) {
+          job.reject(e);
+        }
+      }
+    } finally {
+      this.running = false;
+    }
   }
 }
 

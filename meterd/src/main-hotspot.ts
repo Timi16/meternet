@@ -30,6 +30,12 @@ if (salt.length < 32) throw new Error("DEVICE_SALT must be at least 32 character
 const logDir = env("LOG_DIR");
 const stateDir = env("STATE_DIR");
 const price = BigInt(env("CHUNK_PRICE_SHANNONS", "10000000"));
+// The box's grace window: 10 s, not the web MVP's 12 s. openNDS takes up to
+// ~2-3 s to close a gate with several phones online (ndsctl runs one command
+// at a time, and deauth runs its scripts), and grace + closing must stay
+// within the 15 s deadline (ARCHITECTURE.md, "Cutoff budget").
+const graceMs = Number(env("GRACE_MS", "10000"));
+if (!(graceMs >= 1000 && graceMs <= 12_000)) throw new Error("GRACE_MS must be 1000-12000");
 const host = env("LISTEN_HOST", "127.0.0.1");
 const port = Number(env("LISTEN_PORT", "8400"));
 const kind = env("FIREWALL", process.platform === "darwin" ? "pf" : "opennds");
@@ -52,6 +58,7 @@ const hotspot = new Hotspot({
     now: Date.now,
     chunkPriceShannons: price,
     deviceSalt: salt,
+    graceMs,
   },
   firewall,
   credits: new FileCreditStore(join(stateDir, "credits.json")),

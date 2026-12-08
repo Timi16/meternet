@@ -29,6 +29,16 @@ function paidSession(): MeterSession {
 }
 
 describe("meter", () => {
+  it("cuts after the deployment's own grace window (the box uses 10 s)", () => {
+    let s = step(initialSession(0, 10_000), { type: "INVOICE_ISSUED", paymentHash: H1 });
+    s = step(s, { type: "PAYMENT_CONFIRMED", paymentHash: H1 });
+    s = step(s, { type: "USAGE_UPDATE", bytes: CHUNK_BYTES, nowMs: 1_000 });
+    expect(s.state).toBe("grace");
+    expect(cutDueAtMs(s)).toBe(11_000);
+    expect(step(s, { type: "TICK", nowMs: 10_999 }).state).toBe("grace");
+    expect(step(s, { type: "TICK", nowMs: 11_000 }).state).toBe("cut");
+  });
+
   it("starts idle", () => {
     const s = initialSession();
     expect(s.state).toBe("idle");

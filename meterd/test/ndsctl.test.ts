@@ -169,6 +169,26 @@ describe("ndsctl concurrency (openNDS runs one command at a time)", () => {
     expect(maxRunning).toBe(1);
   });
 
+  it("runs a cut ahead of usage reads that are still waiting (several phones)", async () => {
+    const order: string[] = [];
+    let release!: () => void;
+    const first = new Promise<void>((r) => (release = r));
+    let n = 0;
+    const run = async (args: string[]): Promise<RunResult> => {
+      order.push(args.join(" "));
+      if (n++ === 0) await first; // a json already running
+      return args[0] === "json" ? { code: 0, stdout: ALL, stderr: "" } : { code: 0, stdout: "Yes", stderr: "" };
+    };
+    const nds = new NdsctlCli(run);
+    const reads = [nds.clients(), nds.clients(), nds.clients()];
+    const cut = nds.deauth(MAC);
+    const open = nds.auth(MAC2);
+    release();
+    await Promise.all([...reads, cut, open]);
+    // The running read finishes; then the cut, the open, and only then the waiting reads.
+    expect(order).toEqual(["json", `deauth ${MAC}`, `auth ${MAC2}`, "json", "json"]);
+  });
+
   it("gives up on busy after a few tries, so a cut retries at the meter level", async () => {
     const run = async (): Promise<RunResult> => ({ code: 4, stdout: "ndsctl thread is busy, please try later.", stderr: "" });
     await expect(new NdsctlCli(run, { busyRetryMs: 1, busyTries: 3 }).deauth(MAC)).rejects.toThrow(/busy/);

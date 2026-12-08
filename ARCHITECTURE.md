@@ -68,10 +68,10 @@ The proposal promises that access closes within 15 s once payment stops. meterd 
 
 | Part of the 15 s | Budget | How it is kept |
 |---|---|---|
-| Grace: time for a late payment to land | 12 s (`GRACE_MS`) | |
+| Grace: time for a late payment to land | 12 s on the web MVP (`GRACE_MS`); **10 s on the hotspot box** (`graceMs`, env `GRACE_MS`) | Set per deployment, so grace + closing fits the deadline. |
 | Detecting that grace ran out | ≈ 0 | A timer is armed for the exact deadline when grace starts. The periodic `tick()` is only a backstop. The cut never waits on an FNN call. |
-| Closing the gate | ≤ 1 s | To be measured on the box in the week-3 failure lab. |
-| Margin | ≈ 2 s | |
+| Closing the gate | web MVP: ≈ 0; box: ~1–2 s | Measured on the box: `ndsctl deauth` takes ~0.9 s (openNDS runs its rule scripts), plus any `ndsctl json` already running. With 4 simulated phones the slowest cut at 12 s grace was 14.1 s, too close to 15 s, so the box's grace came down to 10 s. Gate changes also go ahead of waiting usage reads in meterd's `ndsctl` queue. |
+| Margin | web MVP ≈ 3 s; box ≈ 3 s | |
 
 meterd fails closed. If closing the gate fails, it logs a `gate_close_failed` line for each attempt and retries, starting at 500 ms and doubling to a 5 s cap, until the close succeeds. The `cut` line is written only then, so a slow or failed close shows up in H2 and is never hidden. If the failure lab measures more than this for detection plus closing, `GRACE_MS` comes down, not the deadline. Usage that arrives late from `ndsctl json` polling makes the device overshoot its allowance a little. It does not move the deadline, because the clock starts from the reading that shows exhaustion.
 
