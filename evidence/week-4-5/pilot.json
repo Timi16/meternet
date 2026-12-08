@@ -1,0 +1,17 @@
+{
+  "simulated": true,
+  "days": 14,
+  "day_ms": 1800000,
+  "phones": 5,
+  "seed": 14,
+  "start_epoch_ms": 1796739948614,
+  "reboot_days": [
+    4,
+    9
+  ],
+  "uplink_days": [
+    6,
+    12
+  ],
+  "end_epoch_ms": 1796765186220
+}

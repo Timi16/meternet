@@ -1,0 +1,947 @@
+[
+  {
+    "day": 1,
+    "phone": 1,
+    "at": 1796740612877,
+    "mode": "stop",
+    "mb": 3
+  },
+  {
+    "day": 1,
+    "phone": 1,
+    "at": 1796740745306,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 1,
+    "phone": 2,
+    "at": 1796741407512,
+    "mode": "lock",
+    "mb": 5
+  },
+  {
+    "day": 1,
+    "phone": 3,
+    "at": 1796741133225,
+    "mode": "stop",
+    "mb": 3
+  },
+  {
+    "day": 1,
+    "phone": 4,
+    "at": 1796740612303,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 1,
+    "phone": 4,
+    "at": 1796741402341,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 1,
+    "phone": 5,
+    "at": 1796740962879,
+    "mode": "lock",
+    "mb": 4
+  },
+  {
+    "day": 1,
+    "phone": 5,
+    "at": 1796741433798,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 2,
+    "phone": 1,
+    "at": 1796741989445,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 2,
+    "phone": 1,
+    "at": 1796742113492,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 2,
+    "phone": 2,
+    "at": 1796742958166,
+    "mode": "tab-closed",
+    "mb": 4
+  },
+  {
+    "day": 2,
+    "phone": 2,
+    "at": 1796742963609,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 2,
+    "phone": 3,
+    "at": 1796742372870,
+    "mode": "tab-closed",
+    "mb": 9
+  },
+  {
+    "day": 2,
+    "phone": 4,
+    "at": 1796742374655,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 2,
+    "phone": 5,
+    "at": 1796742364757,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 3,
+    "phone": 1,
+    "at": 1796744094227,
+    "mode": "tab-closed",
+    "mb": 10
+  },
+  {
+    "day": 3,
+    "phone": 1,
+    "at": 1796744308988,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 3,
+    "phone": 2,
+    "at": 1796744368639,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 3,
+    "phone": 2,
+    "at": 1796744674544,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 3,
+    "phone": 3,
+    "at": 1796743665484,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 3,
+    "phone": 3,
+    "at": 1796743870427,
+    "mode": "lock",
+    "mb": 6
+  },
+  {
+    "day": 3,
+    "phone": 3,
+    "at": 1796744413588,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 3,
+    "phone": 4,
+    "at": 1796744304092,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 3,
+    "phone": 4,
+    "at": 1796745052998,
+    "mode": "lock",
+    "mb": 9
+  },
+  {
+    "day": 3,
+    "phone": 5,
+    "at": 1796743839917,
+    "mode": "stop",
+    "mb": 9
+  },
+  {
+    "day": 3,
+    "phone": 5,
+    "at": 1796744010287,
+    "mode": "tab-closed",
+    "mb": 5
+  },
+  {
+    "day": 4,
+    "phone": 1,
+    "at": 1796745380561,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 4,
+    "phone": 1,
+    "at": 1796745858621,
+    "mode": "tab-closed",
+    "mb": 8
+  },
+  {
+    "day": 4,
+    "phone": 2,
+    "at": 1796745357056,
+    "mode": "tab-closed",
+    "mb": 9
+  },
+  {
+    "day": 4,
+    "phone": 3,
+    "at": 1796745878484,
+    "mode": "stop",
+    "mb": 9
+  },
+  {
+    "day": 4,
+    "phone": 3,
+    "at": 1796746197565,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 4,
+    "phone": 3,
+    "at": 1796746893171,
+    "mode": "lock",
+    "mb": 6
+  },
+  {
+    "day": 4,
+    "phone": 4,
+    "at": 1796745415422,
+    "mode": "tab-closed",
+    "mb": 9
+  },
+  {
+    "day": 4,
+    "phone": 4,
+    "at": 1796745633196,
+    "mode": "tab-closed",
+    "mb": 6
+  },
+  {
+    "day": 4,
+    "phone": 4,
+    "at": 1796746416290,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 4,
+    "phone": 5,
+    "at": 1796745348955,
+    "mode": "lock",
+    "mb": 5
+  },
+  {
+    "day": 4,
+    "phone": 5,
+    "at": 1796746218478,
+    "mode": "tab-closed",
+    "mb": 9
+  },
+  {
+    "day": 5,
+    "phone": 1,
+    "at": 1796747415621,
+    "mode": "stop",
+    "mb": 9
+  },
+  {
+    "day": 5,
+    "phone": 1,
+    "at": 1796747516777,
+    "mode": "lock",
+    "mb": 3
+  },
+  {
+    "day": 5,
+    "phone": 1,
+    "at": 1796747853856,
+    "mode": "tab-closed",
+    "mb": 8
+  },
+  {
+    "day": 5,
+    "phone": 2,
+    "at": 1796747253362,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 5,
+    "phone": 2,
+    "at": 1796747466652,
+    "mode": "lock",
+    "mb": 9
+  },
+  {
+    "day": 5,
+    "phone": 2,
+    "at": 1796748262010,
+    "mode": "tab-closed",
+    "mb": 6
+  },
+  {
+    "day": 5,
+    "phone": 3,
+    "at": 1796747294532,
+    "mode": "tab-closed",
+    "mb": 7
+  },
+  {
+    "day": 5,
+    "phone": 3,
+    "at": 1796748312468,
+    "mode": "tab-closed",
+    "mb": 10
+  },
+  {
+    "day": 5,
+    "phone": 4,
+    "at": 1796747851050,
+    "mode": "lock",
+    "mb": 10
+  },
+  {
+    "day": 5,
+    "phone": 4,
+    "at": 1796748275870,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 5,
+    "phone": 5,
+    "at": 1796747667753,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 5,
+    "phone": 5,
+    "at": 1796748055172,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 5,
+    "phone": 5,
+    "at": 1796748114760,
+    "mode": "tab-closed",
+    "mb": 3
+  },
+  {
+    "day": 6,
+    "phone": 1,
+    "at": 1796749284620,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 6,
+    "phone": 2,
+    "at": 1796749428285,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 6,
+    "phone": 2,
+    "at": 1796749953964,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 6,
+    "phone": 3,
+    "at": 1796750384265,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 6,
+    "phone": 4,
+    "at": 1796748991257,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 6,
+    "phone": 4,
+    "at": 1796750062330,
+    "mode": "lock",
+    "mb": 2
+  },
+  {
+    "day": 6,
+    "phone": 4,
+    "at": 1796750309224,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 6,
+    "phone": 5,
+    "at": 1796749691933,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 6,
+    "phone": 5,
+    "at": 1796749759607,
+    "mode": "tab-closed",
+    "mb": 8
+  },
+  {
+    "day": 6,
+    "phone": 5,
+    "at": 1796750199389,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 7,
+    "phone": 1,
+    "at": 1796750751760,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 7,
+    "phone": 1,
+    "at": 1796751918821,
+    "mode": "tab-closed",
+    "mb": 2
+  },
+  {
+    "day": 7,
+    "phone": 2,
+    "at": 1796750982324,
+    "mode": "stop",
+    "mb": 3
+  },
+  {
+    "day": 7,
+    "phone": 3,
+    "at": 1796751902361,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 7,
+    "phone": 3,
+    "at": 1796752280239,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 7,
+    "phone": 4,
+    "at": 1796750974636,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 7,
+    "phone": 4,
+    "at": 1796751683462,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 7,
+    "phone": 5,
+    "at": 1796752023289,
+    "mode": "tab-closed",
+    "mb": 10
+  },
+  {
+    "day": 8,
+    "phone": 1,
+    "at": 1796754080721,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 8,
+    "phone": 1,
+    "at": 1796754105270,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 8,
+    "phone": 2,
+    "at": 1796752903449,
+    "mode": "tab-closed",
+    "mb": 5
+  },
+  {
+    "day": 8,
+    "phone": 2,
+    "at": 1796753291919,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 8,
+    "phone": 2,
+    "at": 1796753754036,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 8,
+    "phone": 3,
+    "at": 1796752801361,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 8,
+    "phone": 3,
+    "at": 1796753265002,
+    "mode": "tab-closed",
+    "mb": 10
+  },
+  {
+    "day": 8,
+    "phone": 4,
+    "at": 1796753619909,
+    "mode": "stop",
+    "mb": 9
+  },
+  {
+    "day": 8,
+    "phone": 4,
+    "at": 1796753723078,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 8,
+    "phone": 4,
+    "at": 1796753837205,
+    "mode": "stop",
+    "mb": 9
+  },
+  {
+    "day": 8,
+    "phone": 5,
+    "at": 1796753542900,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 9,
+    "phone": 1,
+    "at": 1796754502568,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 9,
+    "phone": 1,
+    "at": 1796755343833,
+    "mode": "tab-closed",
+    "mb": 6
+  },
+  {
+    "day": 9,
+    "phone": 1,
+    "at": 1796755378882,
+    "mode": "tab-closed",
+    "mb": 6
+  },
+  {
+    "day": 9,
+    "phone": 2,
+    "at": 1796754720300,
+    "mode": "lock",
+    "mb": 3
+  },
+  {
+    "day": 9,
+    "phone": 2,
+    "at": 1796755184562,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 9,
+    "phone": 3,
+    "at": 1796754839924,
+    "mode": "lock",
+    "mb": 8
+  },
+  {
+    "day": 9,
+    "phone": 3,
+    "at": 1796755806299,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 9,
+    "phone": 4,
+    "at": 1796755861108,
+    "mode": "tab-closed",
+    "mb": 10
+  },
+  {
+    "day": 9,
+    "phone": 5,
+    "at": 1796754514476,
+    "mode": "tab-closed",
+    "mb": 3
+  },
+  {
+    "day": 9,
+    "phone": 5,
+    "at": 1796755528826,
+    "mode": "tab-closed",
+    "mb": 2
+  },
+  {
+    "day": 9,
+    "phone": 5,
+    "at": 1796755758530,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 10,
+    "phone": 1,
+    "at": 1796757099799,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 10,
+    "phone": 1,
+    "at": 1796757342229,
+    "mode": "lock",
+    "mb": 3
+  },
+  {
+    "day": 10,
+    "phone": 2,
+    "at": 1796757357540,
+    "mode": "tab-closed",
+    "mb": 4
+  },
+  {
+    "day": 10,
+    "phone": 3,
+    "at": 1796756399745,
+    "mode": "stop",
+    "mb": 7
+  },
+  {
+    "day": 10,
+    "phone": 3,
+    "at": 1796756559993,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 10,
+    "phone": 3,
+    "at": 1796756764831,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 10,
+    "phone": 4,
+    "at": 1796756317785,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 10,
+    "phone": 4,
+    "at": 1796757351261,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 10,
+    "phone": 5,
+    "at": 1796756463069,
+    "mode": "tab-closed",
+    "mb": 9
+  },
+  {
+    "day": 11,
+    "phone": 1,
+    "at": 1796758918959,
+    "mode": "lock",
+    "mb": 10
+  },
+  {
+    "day": 11,
+    "phone": 2,
+    "at": 1796758859227,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 11,
+    "phone": 3,
+    "at": 1796758361854,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 11,
+    "phone": 3,
+    "at": 1796758370503,
+    "mode": "tab-closed",
+    "mb": 8
+  },
+  {
+    "day": 11,
+    "phone": 3,
+    "at": 1796759359525,
+    "mode": "tab-closed",
+    "mb": 3
+  },
+  {
+    "day": 11,
+    "phone": 4,
+    "at": 1796758028470,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 11,
+    "phone": 4,
+    "at": 1796758522194,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 11,
+    "phone": 4,
+    "at": 1796759321101,
+    "mode": "lock",
+    "mb": 7
+  },
+  {
+    "day": 11,
+    "phone": 5,
+    "at": 1796758052548,
+    "mode": "tab-closed",
+    "mb": 10
+  },
+  {
+    "day": 11,
+    "phone": 5,
+    "at": 1796758210045,
+    "mode": "tab-closed",
+    "mb": 2
+  },
+  {
+    "day": 11,
+    "phone": 5,
+    "at": 1796759121256,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 12,
+    "phone": 1,
+    "at": 1796761221099,
+    "mode": "stop",
+    "mb": 3
+  },
+  {
+    "day": 12,
+    "phone": 2,
+    "at": 1796760207327,
+    "mode": "tab-closed",
+    "mb": 7
+  },
+  {
+    "day": 12,
+    "phone": 2,
+    "at": 1796760267315,
+    "mode": "lock",
+    "mb": 6
+  },
+  {
+    "day": 12,
+    "phone": 2,
+    "at": 1796760932168,
+    "mode": "tab-closed",
+    "mb": 9
+  },
+  {
+    "day": 12,
+    "phone": 3,
+    "at": 1796760766971,
+    "mode": "tab-closed",
+    "mb": 3
+  },
+  {
+    "day": 12,
+    "phone": 3,
+    "at": 1796761101234,
+    "mode": "lock",
+    "mb": 4
+  },
+  {
+    "day": 12,
+    "phone": 4,
+    "at": 1796760753092,
+    "mode": "tab-closed",
+    "mb": 9
+  },
+  {
+    "day": 12,
+    "phone": 5,
+    "at": 1796760245449,
+    "mode": "tab-closed",
+    "mb": 8
+  },
+  {
+    "day": 13,
+    "phone": 1,
+    "at": 1796762150358,
+    "mode": "stop",
+    "mb": 3
+  },
+  {
+    "day": 13,
+    "phone": 1,
+    "at": 1796762416527,
+    "mode": "tab-closed",
+    "mb": 5
+  },
+  {
+    "day": 13,
+    "phone": 1,
+    "at": 1796762465049,
+    "mode": "stop",
+    "mb": 8
+  },
+  {
+    "day": 13,
+    "phone": 2,
+    "at": 1796763042645,
+    "mode": "tab-closed",
+    "mb": 2
+  },
+  {
+    "day": 13,
+    "phone": 3,
+    "at": 1796761713349,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 13,
+    "phone": 3,
+    "at": 1796762063489,
+    "mode": "stop",
+    "mb": 4
+  },
+  {
+    "day": 13,
+    "phone": 4,
+    "at": 1796762552626,
+    "mode": "lock",
+    "mb": 6
+  },
+  {
+    "day": 13,
+    "phone": 5,
+    "at": 1796761716733,
+    "mode": "tab-closed",
+    "mb": 6
+  },
+  {
+    "day": 14,
+    "phone": 1,
+    "at": 1796764577547,
+    "mode": "stop",
+    "mb": 3
+  },
+  {
+    "day": 14,
+    "phone": 1,
+    "at": 1796764688230,
+    "mode": "stop",
+    "mb": 10
+  },
+  {
+    "day": 14,
+    "phone": 2,
+    "at": 1796763640550,
+    "mode": "lock",
+    "mb": 7
+  },
+  {
+    "day": 14,
+    "phone": 2,
+    "at": 1796763710599,
+    "mode": "stop",
+    "mb": 5
+  },
+  {
+    "day": 14,
+    "phone": 3,
+    "at": 1796763918410,
+    "mode": "stop",
+    "mb": 9
+  },
+  {
+    "day": 14,
+    "phone": 3,
+    "at": 1796764268624,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 14,
+    "phone": 4,
+    "at": 1796764054544,
+    "mode": "stop",
+    "mb": 2
+  },
+  {
+    "day": 14,
+    "phone": 4,
+    "at": 1796764096972,
+    "mode": "stop",
+    "mb": 6
+  },
+  {
+    "day": 14,
+    "phone": 5,
+    "at": 1796764611081,
+    "mode": "stop",
+    "mb": 9
+  }
+]
