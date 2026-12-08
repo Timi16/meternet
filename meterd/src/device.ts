@@ -15,6 +15,13 @@ export const INVOICE_EXPIRY_SEC = 120;
 export const GATE_RETRY_FIRST_MS = 500;
 export const GATE_RETRY_MAX_MS = 5_000;
 
+// Error text from the gate (ndsctl) can name the client's MAC; the log keeps
+// device IDs hashed only, so MACs are masked before anything is written.
+const MAC_IN_TEXT = /\b(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b/gi;
+export function errorText(err: unknown): string {
+  return (err instanceof Error ? err.message : String(err)).replace(MAC_IN_TEXT, "<mac>");
+}
+
 export interface MeterDeps {
   fnn: FnnClient;
   gate: Gate;
@@ -246,7 +253,7 @@ export class DeviceMeter {
     try {
       await this.deps.gate.open(this.gateKey);
     } catch (err) {
-      this.write({ event: "gate_open_failed", error: err instanceof Error ? err.message : String(err) });
+      this.write({ event: "gate_open_failed", error: errorText(err) });
       return false;
     }
     if (this.ended || this.session.state === "cut") {
@@ -270,7 +277,7 @@ export class DeviceMeter {
         this.write({
           event: "gate_close_failed",
           t_exhausted_ms: this.session.graceStartedAtMs,
-          error: err instanceof Error ? err.message : String(err),
+          error: errorText(err),
         });
         await new Promise<void>((r) => (this.deps.schedule ?? defaultSchedule)(delay, r));
       }

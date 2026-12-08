@@ -252,6 +252,29 @@ describe("DeviceMeter", () => {
     expect(cut.error).toBeNull();
   });
 
+  // Seen in the pilot logs: ndsctl puts the client's MAC in its error text,
+  // and the log keeps device IDs hashed only.
+  it("keeps raw MAC addresses out of logged gate errors", async () => {
+    gate.open = async (key: string) => {
+      throw new Error(`ndsctl auth exited 1: Failed to authenticate client ${key}.`);
+    };
+    gate.close = async (key: string) => {
+      throw new Error(`ndsctl deauth exited 1: Client ${key.toUpperCase()} not found.`);
+    };
+    await meter.requestChunk();
+    await payOpenInvoices();
+    meter.usage(CHUNK_BYTES);
+    nowMs += GRACE_MS;
+    void meter.tick();
+    await new Promise((r) => setImmediate(r));
+
+    const errors = log.lines.filter((l) => l.error).map((l) => l.error!);
+    expect(errors).toEqual([
+      "ndsctl auth exited 1: Failed to authenticate client <mac>.",
+      "ndsctl deauth exited 1: Client <mac> not found.",
+    ]);
+  });
+
   it("caps the retry backoff", async () => {
     gate.close = async () => {
       throw new Error("down");
