@@ -229,6 +229,9 @@ function onProgress() {
       stage = "stopped";
       lastWireAt = Date.now(); // wait for this second stretch of data to end too
       out.stopped_again_epoch_ms = Date.now();
+      // The cut seen while locked was the first one; wait for this one too.
+      out.cut_seen_while_locked = out.cut_seen === true;
+      out.cut_seen = false;
       mark("stopped paying");
     }, LOCK_MS);
   }
@@ -247,7 +250,9 @@ while (Date.now() - t0 < MAX_RUN_MS) {
   if (pageAlive && (stage === "stopped" || mode === "dry")) await box("/api/hotspot/status"); // the open page polls
   const ended = stage === "stopped" || (mode === "dry" && firstFailure());
   // An open page waits for the box's cut; a closed tab can only watch the wire.
-  const cutSeen = !pageAlive || out.cut_seen === true;
+  // An open page waits for the box's cut. A closed tab can't see it, so it
+  // also gives the box its full 15 s (and a margin) after the last payment.
+  const cutSeen = pageAlive ? out.cut_seen === true : Date.now() - (out.stopped_paying_epoch_ms ?? 0) > 25_000;
   if (ended && cutSeen && Date.now() - lastWireAt > QUIET_END_MS) break;
 }
 browsing = false;
