@@ -1,0 +1,161 @@
+# MeterNet: final report (Spark Program, week 6)
+
+MeterNet is an open-source hotspot that sells Wi-Fi by the megabyte over
+Fiber on CKB testnet. A device stays online only while small Fiber payments
+keep arriving: access opens 2 MB at a time and closes within 15 s once
+payment stops. The same meter runs a public web MVP that anyone can try
+from a browser.
+
+- Proposal (locked baseline): https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041
+- Code: https://github.com/Timi16/meternet (tag `v0.1` for week 2)
+- Public web MVP: https://162-35-126-18.sslip.io (the Board, with every session's payment hashes: `/dashboard.html`)
+- M3 demo video: https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view
+
+## Reproduce every number
+
+```sh
+node meterd/bin/meternet.mjs verify evidence   # every preimage against its payment hash
+node meterd/bin/meternet.mjs report evidence   # H1-H4, by source
+cd meterd && npm ci && npm test                # 125 tests, against a mocked FNN RPC
+```
+
+Node 20+, no install for the first two. All logs are in `evidence/`,
+published unedited (one MAC address masked; see `evidence/week-4-5/`).
+
+## Results
+
+From `meternet report evidence` (932 paid chunks, all verified):
+
+| # | Hypothesis | Pass if | Result | |
+|---|---|---|---|---|
+| H1 | Fiber can meter a live session | ≥ 95% of 2 MB payments settle in < 5 s | **99.7% of 932** (median 322 ms, invoice created → meterd saw `Paid`) | **pass** |
+| H2 | The meter enforces payment | 100% of unpaid sessions closed within 15 s, 6 scenarios × 3 runs | **200 of 200** cuts within 15 s (slowest 13.6 s); failure lab **18 of 18** runs | **pass** |
+| H3 | No manual inbound liquidity | 14 days, ≥ 500 payments, ≤ 2 manual liquidity actions | 14-day accelerated stress test: **681 payments, 0 manual actions** | **pass** (see scope) |
+| H4 | A per-user channel is worth opening | median user reuses one channel for ≥ 3 sessions | 4 browsers on the public MVP, median **1.5** paid sessions each (sessions: 1, 1, 2, 2) | not met |
+
+### Where each number comes from
+
+| Source | Kind | Payments | Cuts | Folder |
+|---|---|---|---|---|
+| Week 1: server payments and the keysend-vs-invoice trial | test runs | 3 | 0 | `evidence/week-1/` |
+| Week 2: official fiber-js browser node over wss, metered gateway | test runs | 82 | 15 | `evidence/week-2/` |
+| Week 3: hotspot box failure lab, 6 scenarios × 3 runs | test runs | 94 | 23 | `evidence/week-3/` |
+| Weeks 4–5: 14-day accelerated stress test of the box | test runs | 681 | 154 | `evidence/week-4-5/` |
+| Public web MVP, live server | users | 72 | 8 | `evidence/web-mvp/` |
+
+Every payment is a real Fiber payment on CKB testnet through FNN v0.9.1,
+unpatched. Test runs count for H1–H3; only the public MVP's devices count
+toward H4.
+
+## H1: Fiber can meter a live session
+
+99.7% of 932 chunk payments were seen as `Paid` by meterd under 5 s after
+the invoice was created (median 321 ms). On the box under load (5 phones),
+681 of 681 were under 5 s, median 293 ms; the phones' own `send_payment` →
+`Success` was a median 213 ms, max 502 ms. Three payments took 5 s or more,
+all from browsers on the public MVP: one caught by a peer reconnect (90.2 s,
+FIBER_NOTES F-005, with a draft upstream issue), and two of 7.1 s and 9.8 s
+whose cause the logs don't show.
+
+## H2: the meter enforces payment
+
+- **Failure lab (week 3): 18 of 18 runs passed.** Tab closed, screen locked,
+  uplink dropped, box rebooted, user stops paying, user channel empty, 3 runs
+  each: every unpaid phone was cut 12.8–13.6 s after its paid data ran out.
+  All 6 scenarios are also in `npm test` against the mocked FNN.
+- **Stress test (weeks 4–5): 154 of 154 cuts** within 10.7–11.5 s, through
+  2 box reboots and 2 uplink drops; 0 failed gate closes.
+- **Public MVP: 23 of 23 cuts** within 12.0 s; the gateway sends no byte past
+  the paid allowance.
+
+## H3: no manual inbound liquidity
+
+Over the 14-day stress test the box took 681 payments with 0 manual
+liquidity actions, and the payer's wallet needed 0 top-ups. Inbound
+liquidity on the box comes from each user's own one-way channel, so the
+operator never has to arrange it.
+
+**Scope:** this ran on one box, with 5 scripted test phones and each day
+compressed to 30 minutes, not as 14 calendar days at an outside host with
+its own users. See "Changes from the proposal".
+
+## H4: is a per-user channel worth opening?
+
+**Not met.** On the public MVP, one browser is one wallet and one channel.
+Four browsers that were never used in a test run paid for data between
+2026-11-16 and 2026-12-11, in 1, 1, 2 and 2 sessions: a median of 1.5, against
+the target of 3. (`meternet report` leaves out every device that appears in a
+test run, so the week-2 test browser's sessions are not counted.)
+
+The sample is small, and the logs can't tell a visitor's browser from the
+author's own checks of the Meter page. Both browsers with 2 sessions came back
+with the same wallet for a second session. Whether real users come back often
+enough to make a per-user channel worth opening is still open.
+
+## User feedback summary
+
+Five people answered the exit survey (`evidence/feedback/`): **2 tried
+MeterNet** on the public MVP and **3 watched** a demo or video. The Meter
+page's own feedback form adds one anonymous answer.
+
+| | Tried (2) | Watched (3) | All (5) |
+|---|---|---|---|
+| How clear it was (1–5) | 5, 4 | 4, 3, 4 | median 4 |
+| How smooth it was (1–5) | 4, 4 | – | – |
+| Would pay for Wi-Fi this way | 2 yes | 1 yes, 2 maybe | 3 yes, 2 maybe, 0 no |
+
+**What people liked: paying only for what they use.** 4 of 5 named it in some
+form: "paying only for the data I actually use", no fixed subscription, being
+charged "based on actual usage". The fifth liked being able to "control how
+much I spend". One person who watched saw it as "useful for people who only
+need internet occasionally".
+
+**What to change: make the meter easier to read.** All 5 asked for clearer
+information:
+- how MB usage is counted and what it costs (A, E)
+- how payments work and how sessions end (C)
+- clearer connection and usage updates while connected (D)
+- the remaining data balance shown more prominently (B)
+
+One person also asked for other payment options (E).
+
+**What this means for MeterNet:** people understood and liked the
+pay-per-use model. The main gap is showing the meter itself: what is left,
+what it costs, and why a session ended. The people who tried it said yes to
+paying this way; those who only watched were less sure (1 yes, 2 maybe),
+which fits the finding that the payment flow needs explaining before people
+see it work.
+
+## What was built
+
+| Week | Deliverable | Evidence |
+|---|---|---|
+| 1 | FNN v0.9.1 + meterd on the public server; meterd tested against a mocked FNN; real testnet payment end to end; keysend vs invoice decided (invoices) | `evidence/week-1/`, `FIBER_NOTES.md` |
+| 2 | Public web MVP: official fiber-js browser node over wss, metered gateway (test files + HLS video), live Board; tag `v0.1` | `evidence/week-2/`, https://162-35-126-18.sslip.io |
+| 3 | Hotspot box: openNDS v11 with FAS, walled garden, `docker compose up`; failure lab 6 × 3 | `box/`, `evidence/week-3/`, M3 video |
+| 4–5 | 14-day accelerated stress test, daily log export, liquidity log; `meternet report` / `meternet verify`; cutoffs prioritised under load | `evidence/week-4-5/` |
+| 6 | This report; all logs published | `evidence/`, `REPORT.md` |
+
+## Changes from the proposal
+
+- **The pilot.** The proposal has a 14-day field pilot on 2 hotspots (one at
+  an outside host) with at least 10 outside users. The hardware budget was not
+  funded, so the box ran on the project's test server, and weeks 4–5 were an
+  accelerated stress test with scripted phones. Real users came through the
+  public web MVP instead; their results are H4 and the feedback section.
+- **Users and feedback.** The plan was at least 10 outside users with an exit
+  survey from each. 4 browsers paid on the public MVP, and 5 people answered
+  the survey (2 who tried it, 3 who watched a demo or video).
+- **The box's grace window is 10 s** (the web MVP keeps 12 s), so openNDS's
+  ~1–2 s gate close under load still lands well inside 15 s
+  (ARCHITECTURE.md, "Cutoff budget").
+
+## Known limits
+
+- **Data during grace on the box:** openNDS counts usage after the fact, so
+  data keeps flowing during the grace window: a median 2.7 MB past the paid
+  allowance at a cut, up to 28.5 MB on a fast line. The web MVP's gateway
+  stops exactly at the allowance.
+- **FNN / fiber-js issues** found along the way, with workarounds and draft
+  upstream issues: FIBER_NOTES F-001 to F-007.
+- Testnet only, by design: no mainnet, no real money.
