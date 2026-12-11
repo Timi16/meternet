@@ -9,7 +9,7 @@ Logs from 2026-12-08T14:36:52.627Z to 2026-12-08T21:19:07.310Z: 2009 meter log l
 | H1 | Fiber can meter a live session | ≥ 95% of 2 MB payments settle in under 5 s | 100.0% of 681 (median 293 ms, invoice created → box saw Paid) | **pass** |
 | H2 | The meter enforces payment | 100% of unpaid sessions closed within 15 s | 154 of 154 (100.0%), slowest 11.5 s; 0 failed close attempts | **pass** |
 | H3 | No manual inbound liquidity | 14 days, ≥ 500 payments, ≤ 2 manual liquidity actions | 14 days, 681 payments, 0 provider actions (0 user wallet top-ups) | **pass** |
-| H4 | A per-user channel is worth opening | median user reuses one channel for ≥ 3 sessions | median 31 paid sessions over 5 devices (simulated phones: not evidence for H4) | n/a |
+| H4 | A per-user channel is worth opening | median user reuses one channel for ≥ 3 sessions | no user devices in these logs (test runs excluded) | n/a |
 
 | Day | Paid sessions | Payments | Cuts | Within 15 s | Slowest cut | Box reboots | Uplink drops |
 |---|---|---|---|---|---|---|---|
