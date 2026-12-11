@@ -13,7 +13,8 @@
 // A folder holding a source.json with {"kind": "test"}, or a pilot.json,
 // holds test runs: scripts and test phones, not people. Their payments and
 // cuts count for H1 and H2, but their devices never count as users for H4.
-// A line found in a test folder is a test line wherever else it appears.
+// A line found in a test folder is a test line wherever else it appears, and
+// a device seen in a test run is never counted as a user.
 // Logs in folders without a marker are from real deployments.
 //
 // The hypotheses (locked proposal):
@@ -127,9 +128,11 @@ const days = [...new Set(meter.map((l) => dayOf(l.ts)))]
 
 // H4: paid sessions per device (one device = one wallet = one channel on the
 // web MVP; a hotspot device is a phone, keyed by its MAC).
-// Test runs' devices are not users.
+// Test runs' devices are not users: a device (one wallet) seen in any test
+// run is a test device in every session it has.
+const testDevices = new Set(meter.filter((x) => sourceOf.get(x).kind === "test").map((x) => x.device_id));
 const sessionsByDevice = new Map();
-for (const l of paid.filter((x) => sourceOf.get(x).kind !== "test")) {
+for (const l of paid.filter((x) => !testDevices.has(x.device_id))) {
   if (!sessionsByDevice.has(l.device_id)) sessionsByDevice.set(l.device_id, new Set());
   sessionsByDevice.get(l.device_id).add(l.session_id);
 }

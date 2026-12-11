@@ -64,6 +64,14 @@ describe("meternet report", () => {
     expect(report().H4).toMatchObject({ devices: 1, median_paid_sessions_per_device: 4, pass: true });
   });
 
+  it("treats a device seen in any test run as a test device, in every session", () => {
+    marker("week-2", { kind: "test" });
+    write("week-2", "gateway.jsonl", sessions("script", 2));
+    write("web", "web.jsonl", [...sessions("script", 5, 3), ...sessions("erin", 1)]);
+
+    expect(report().H4).toMatchObject({ devices: 1, median_paid_sessions_per_device: 1 });
+  });
+
   it("says H4 is not measured when there are only test runs", () => {
     marker("lab", { kind: "test" });
     write("lab", "lab.jsonl", sessions("robot", 9));
