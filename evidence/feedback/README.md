@@ -1,9 +1,11 @@
 # User feedback: exit survey
 
 Five people answered the exit survey after trying the public web MVP or
-being shown a demo or video of it. The author collected the answers (recorded
-by 2026-12-11); they are copied here unedited, except that names are replaced
-with User A–E.
+being shown a demo or video of it. The author asked each person the questions
+in person, one to one, and wrote down the answers (recorded by 2026-12-11).
+These five conversations are also the proposal's five short interviews. The
+answers are copied here unedited, except that names are replaced with
+User A–E.
 
 Questions:
 

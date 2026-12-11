@@ -95,8 +95,10 @@ enough to make a per-user channel worth opening is still open.
 ## User feedback summary
 
 Five people answered the exit survey (`evidence/feedback/`): **2 tried
-MeterNet** on the public MVP and **3 watched** a demo or video. The Meter
-page's own feedback form adds one anonymous answer.
+MeterNet** on the public MVP and **3 watched** a demo or video. Each was asked
+the questions in person, one to one, so these five conversations are also the
+five short interviews of the proposal. The Meter page's own feedback form adds
+one anonymous answer.
 
 | | Tried (2) | Watched (3) | All (5) |
 |---|---|---|---|
@@ -145,7 +147,8 @@ see it work.
   public web MVP instead; their results are H4 and the feedback section.
 - **Users and feedback.** The plan was at least 10 outside users with an exit
   survey from each. 4 browsers paid on the public MVP, and 5 people answered
-  the survey (2 who tried it, 3 who watched a demo or video).
+  the survey in person (2 who tried it, 3 who watched a demo or video); those
+  five conversations are the five short interviews.
 - **The box's grace window is 10 s** (the web MVP keeps 12 s), so openNDS's
   ~1–2 s gate close under load still lands well inside 15 s
   (ARCHITECTURE.md, "Cutoff budget").
