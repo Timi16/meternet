@@ -6,7 +6,7 @@
 #   SERVER=meternet@host SSH_KEY=~/.ssh/key deploy/server/sync-web.sh
 set -euo pipefail
 
-SERVER=${SERVER:-meternet@162.35.126.18}
+SERVER=${SERVER:-meternet@162.35.37.143}
 SSH_KEY=${SSH_KEY:-$HOME/.ssh/meternet}
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 

@@ -8,7 +8,7 @@ from a browser.
 
 - Proposal (locked baseline): https://talk.nervos.org/t/spark-program-meternet-pay-per-mb-wi-fi-hotspots-metered-by-fiber-payments/11041
 - Code: https://github.com/Timi16/meternet (tag `v0.1` for week 2)
-- Public web MVP: https://162-35-126-18.sslip.io (the Board, with every session's payment hashes: `/dashboard.html`)
+- Public web MVP: https://162-35-37-143.sslip.io (the Board, with every session's payment hashes: `/dashboard.html`). It moved here on 23 Dec 2026, when the original server (https://162-35-126-18.sslip.io) went offline. The new server runs the same code with a new Fiber node, so its Board starts empty. Every log in `evidence/web-mvp/` comes from the original server.
 - M3 demo video: https://drive.google.com/file/d/1ydGtpZFTZydXo-nkiecvQazVO1-2QDEO/view
 
 ## Reproduce every number
@@ -133,7 +133,7 @@ see it work.
 | Week | Deliverable | Evidence |
 |---|---|---|
 | 1 | FNN v0.9.1 + meterd on the public server; meterd tested against a mocked FNN; real testnet payment end to end; keysend vs invoice decided (invoices) | `evidence/week-1/`, `FIBER_NOTES.md` |
-| 2 | Public web MVP: official fiber-js browser node over wss, metered gateway (test files + HLS video), live Board; tag `v0.1` | `evidence/week-2/`, https://162-35-126-18.sslip.io |
+| 2 | Public web MVP: official fiber-js browser node over wss, metered gateway (test files + HLS video), live Board; tag `v0.1` | `evidence/week-2/`, https://162-35-37-143.sslip.io (originally https://162-35-126-18.sslip.io) |
 | 3 | Hotspot box: openNDS v11 with FAS, walled garden, `docker compose up`; failure lab 6 × 3 | `box/`, `evidence/week-3/`, M3 video |
 | 4–5 | 14-day accelerated stress test, daily log export, liquidity log; `meternet report` / `meternet verify`; cutoffs prioritised under load | `evidence/week-4-5/` |
 | 6 | This report; all logs published | `evidence/`, `REPORT.md` |

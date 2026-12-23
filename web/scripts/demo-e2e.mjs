@@ -11,7 +11,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const BASE = process.env.BASE ?? "https://162-35-126-18.sslip.io";
+const BASE = process.env.BASE ?? "https://162-35-37-143.sslip.io";
 const PROFILE_DIR = process.env.PROFILE_DIR;
 const OUT = process.env.OUT ?? "shots";
 const KIND = process.env.KIND ?? "video";

@@ -2,7 +2,11 @@
 # Puts the public wss endpoint and the demo site in front of FNN (Ubuntu 24.04).
 # Idempotent: safe to re-run, for example after changing HOST.
 #
-#   sudo HOST=162-35-126-18.sslip.io bash install-caddy.sh
+#   sudo HOST=162-35-37-143.sslip.io bash install-caddy.sh
+#
+# WARNING: this replaces /etc/caddy/Caddyfile. The current public server
+# (162.35.37.143, since 23 Dec 2026) also serves another site from that file,
+# so do not run this there. Edit its Caddyfile by hand and keep the other site.
 #
 # - Caddy from the Ubuntu archive, TLS certificates automatic (Let's Encrypt).
 # - wss://fiber.$HOST -> FNN P2P port 8228 (WebSocket on the same port).
@@ -11,7 +15,7 @@
 # Ports 80 and 443 must be open; 8227 (RPC) and 8228 (P2P) stay closed.
 set -euo pipefail
 
-HOST=${HOST:?set HOST, e.g. HOST=162-35-126-18.sslip.io}
+HOST=${HOST:?set HOST, e.g. HOST=162-35-37-143.sslip.io}
 HERE=$(cd "$(dirname "$0")" && pwd)
 FNN_CONFIG=/var/lib/fnn/config.yml
 WSS_ADDR="/dns4/fiber.${HOST}/tcp/443/wss"

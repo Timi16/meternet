@@ -10,7 +10,7 @@
 import { createServer } from "node:http";
 import { chromium } from "playwright-core";
 
-const url = process.env.URL ?? "https://162-35-126-18.sslip.io/spike.html";
+const url = process.env.URL ?? "https://162-35-37-143.sslip.io/spike.html";
 const port = Number(process.env.BRIDGE_PORT ?? 8247);
 const profileDir = process.env.PROFILE_DIR;
 if (!profileDir) throw new Error("set PROFILE_DIR so keys and channels persist");

@@ -1,13 +1,13 @@
 // Opens the deployed spike page in a fresh, headless Chrome profile and reports
 // whether the browser node reached the MeterNet FNN over wss.
 //
-//   npm run spike                      # https://162-35-126-18.sslip.io/spike.html
+//   npm run spike                      # https://162-35-37-143.sslip.io/spike.html
 //   URL=https://host/spike.html npm run spike
 //
 // Uses the locally installed Google Chrome (playwright-core downloads nothing).
 import { chromium } from "playwright-core";
 
-const url = process.env.URL ?? "https://162-35-126-18.sslip.io/spike.html";
+const url = process.env.URL ?? "https://162-35-37-143.sslip.io/spike.html";
 const timeoutMs = 90_000;
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });

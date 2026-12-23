@@ -12,8 +12,8 @@ import * as esbuild from "esbuild";
 const env = {
   BOX_ADDR:
     process.env.BOX_ADDR ??
-    "/dns4/fiber.162-35-126-18.sslip.io/tcp/443/wss/p2p/QmSzv8g9Q62HQv8CuyoygtS7K5vHCKxHjrL4iLWkBtzfNq",
-  BOX_PUBKEY: process.env.BOX_PUBKEY ?? "03186544ca086b08f08970bdc77a8f894769a1599213c3c73cc070a03bd7b24cc5",
+    "/dns4/fiber.162-35-37-143.sslip.io/tcp/443/wss/p2p/Qmbs8WRZ5yttZSvzqvqpkynXUC9niS9FeTN6sRdhgnucGq",
+  BOX_PUBKEY: process.env.BOX_PUBKEY ?? "02e65a781550491003c2102bc42294c81e358e266a6b5b477a4415bda4e9f64371",
   CKB_RPC: process.env.CKB_RPC ?? "https://testnet.ckbapp.dev/",
 };
 

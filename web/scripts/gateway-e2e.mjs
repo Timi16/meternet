@@ -10,7 +10,7 @@
 // Writes a JSON summary to stdout; meterd's own log on the server is the
 // evidence (payment hashes, preimages, t_exhausted_ms, t_gate_closed_ms).
 
-const BASE = process.env.BASE ?? "https://162-35-126-18.sslip.io";
+const BASE = process.env.BASE ?? "https://162-35-37-143.sslip.io";
 const PAYER_RPC = process.env.PAYER_RPC ?? "http://127.0.0.1:8247";
 const FILE = process.env.FILE ?? "files/test-10MB.bin";
 const STOP_AFTER_MB = Number(process.env.STOP_AFTER_MB ?? 6);

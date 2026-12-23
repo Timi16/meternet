@@ -11,7 +11,7 @@
 # Needs ffmpeg with libx264 on the machine running this. Content is not in git.
 set -euo pipefail
 
-SERVER=${SERVER:-meternet@162.35.126.18}
+SERVER=${SERVER:-meternet@162.35.37.143}
 SSH_KEY=${SSH_KEY:-$HOME/.ssh/meternet}
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 OUT="$ROOT/content"
