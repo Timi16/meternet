@@ -173,6 +173,25 @@ see it work.
   ~1–2 s gate close under load still lands well inside 15 s
   (ARCHITECTURE.md, "Cutoff budget").
 
+## Use of funds
+
+The committee approved a final total of $600. $408 (348,420 CKB) was paid
+in two installments, and the last $192 (about 163,962 CKB) was approved on
+24 Dec 2026.
+
+| Item | Amount |
+|---|---|
+| Public MVP server: InterServer KVM VPS, 1 slice, Nov 2026 (invoice 51713827) | $3.00 |
+| Week-1 server on AWS (EC2) | $0.00 (free plan credits) |
+| Server since 23 Dec 2026: a VPS the developer already ran for another project | $0.00 |
+| Software (FNN, fiber-js, openNDS, Caddy) and testnet CKB | $0.00 (open source, faucet) |
+| Developer time: design, build, testing, the failure lab, the report tools and this report, about 6 weeks | $597.00 |
+| **Total** | **$600.00** |
+
+No hardware was bought. The grant did not include a hardware budget, so the
+hotspot box ran in Docker on the project's test server (see "Changes from
+the proposal").
+
 ## Known limits
 
 - **Data during grace on the box:** openNDS counts usage after the fact, so
