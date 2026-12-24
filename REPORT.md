@@ -30,7 +30,7 @@ From `meternet report evidence` (932 paid chunks, all verified):
 |---|---|---|---|---|
 | H1 | Fiber can meter a live session | ≥ 95% of 2 MB payments settle in < 5 s | **99.7% of 932** (median 322 ms, invoice created → meterd saw `Paid`) | **pass** |
 | H2 | The meter enforces payment | 100% of unpaid sessions closed within 15 s, 6 scenarios × 3 runs | **200 of 200** cuts within 15 s (slowest 13.6 s); failure lab **18 of 18** runs | **pass** |
-| H3 | No manual inbound liquidity | 14 days, ≥ 500 payments, ≤ 2 manual liquidity actions | 14-day accelerated stress test: **681 payments, 0 manual actions** | **pass** (see scope) |
+| H3 | No manual inbound liquidity | 14 days, ≥ 500 payments, ≤ 2 manual liquidity actions | Not run as specified. An accelerated stress test (one box, 5 scripted phones, 14 days of 30 minutes each, about 7 hours): **681 payments, 0 manual actions** | **not shown in field conditions** (see H3) |
 | H4 | A per-user channel is worth opening | median user reuses one channel for ≥ 3 sessions | 4 browsers on the public MVP, median **1.5** paid sessions each (sessions: 1, 1, 2, 2) | not met |
 
 ### Where each number comes from
@@ -70,14 +70,34 @@ whose cause the logs don't show.
 
 ## H3: no manual inbound liquidity
 
-Over the 14-day stress test the box took 681 payments with 0 manual
-liquidity actions, and the payer's wallet needed 0 top-ups. Inbound
-liquidity on the box comes from each user's own one-way channel, so the
-operator never has to arrange it.
+**Conclusion: H3 is not shown under the conditions it describes.** H3 asks
+whether an independent provider can run a hotspot for 14 days with no manual
+liquidity. That was not tested. There was no outside host, no 14 calendar
+days, and no real users on the box.
 
-**Scope:** this ran on one box, with 5 scripted test phones and each day
-compressed to 30 minutes, not as 14 calendar days at an outside host with
-its own users. See "Changes from the proposal".
+**What was tested instead:** an accelerated stress test on the project's own
+box. 5 scripted test phones, all funded from one test wallet, ran the 14-day
+schedule with each day compressed to 30 minutes, about 7 hours in all. The
+box took 681 payments with 0 manual liquidity actions, and the wallet needed
+0 top-ups.
+
+**What this shows:** the mechanism works under load. The box's inbound
+liquidity comes from each payer's own one-way channel, so during the run its
+operator never had to add any.
+
+**What it does not show:**
+
+- An independent operator running a hotspot on their own for 14 real days.
+- Real usage: people joining at different times, wallets running low, people
+  leaving and coming back. The scripted phones followed a fixed schedule.
+- Anything that only happens over days or weeks: channels kept open for a
+  long time, channel closes, fee changes, and node restarts spread over
+  calendar time. Compressed days cannot test these.
+- Many separate users' wallets. One test wallet funded all 5 phones.
+
+`meternet report` still prints "pass" for H3, because the numbers clear the
+thresholds. The conclusion above is the one this report stands by. See
+"Changes from the proposal".
 
 ## H4: is a per-user channel worth opening?
 
